@@ -1,0 +1,15 @@
+# Render Blueprint: one free web service serves the game client, the API and
+# the WebSocket connection from the same URL (no CORS setup needed).
+services:
+  - type: web
+    name: seventh-vault
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false # paste your Neon or Supabase connection string in the dashboard

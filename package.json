@@ -3,7 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "description": "Seventh Vault: an original real-time multiplayer push-your-luck card game",
-  "workspaces": ["packages/engine", "packages/server", "packages/client"],
+  "workspaces": [
+    "packages/engine",
+    "packages/server",
+    "packages/client"
+  ],
   "scripts": {
     "build": "npm run build -w packages/engine && npm run build -w packages/client && npm run build -w packages/server",
     "start": "node packages/server/dist/index.js",
@@ -12,5 +16,7 @@
     "test:e2e": "node e2e/run.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

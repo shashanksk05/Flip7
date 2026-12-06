@@ -555,6 +555,7 @@ function endRound(ctx: Ctx, endedBy: RoundResult['endedBy']) {
       status: p.status,
       numbers: p.numbers.map((c) => (c.type === 'number' ? c.value : 0)),
       modifiers: p.modifiers.flatMap((c) => (c.type === 'modifier' ? [c.modifier] : [])),
+      bustValue: p.bustCard && p.bustCard.type === 'number' ? p.bustCard.value : null,
       hadSecondChance: !!p.secondChance,
       breakdown,
       previousTotal,

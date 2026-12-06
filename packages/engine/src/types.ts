@@ -71,6 +71,8 @@ export interface RoundResultEntry {
   status: RoundStatus;
   numbers: number[];
   modifiers: ModifierKind[];
+  /** The duplicate number that caused a bust, if any. */
+  bustValue: number | null;
   hadSecondChance: boolean;
   breakdown: ScoreBreakdown;
   previousTotal: number;

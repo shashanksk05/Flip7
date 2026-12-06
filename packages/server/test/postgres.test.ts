@@ -26,7 +26,7 @@ describe.skipIf(!url)('postgres persistence', () => {
       const g = a.last().room.game!;
       const id = g.pending!.kind === 'turn' ? g.pending!.playerId : g.pending!.chooserId;
       const c = clients.find((x) => x.last().room.you === id)!;
-      await waitFor(() => c.last().room.game!.version === g.version);
+      await waitFor(() => c.last()?.room.game?.version === g.version);
       const me = g.players.find((p) => p.id === id)!;
       const payload = g.pending!.kind === 'target'
         ? { type: 'chooseTarget', targetId: (g.pending as { eligible: string[] }).eligible[0] }
