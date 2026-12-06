@@ -63,8 +63,8 @@ Without `DATABASE_URL` (local development) the server persists to a JSON file in
 
 ### Rooms
 
-- Room codes are 6 characters from an unambiguous 31-symbol alphabet
-  (about 887 million combinations) generated with `crypto.randomInt`; invite
+- Room codes are 6 characters from an unambiguous 32-symbol alphabet
+  (about 1.07 billion combinations) generated with `crypto.randomInt`; invite
   links are `https://<host>/r/<CODE>`.
 - Capacity 2 to 10; joining a full or started room is rejected (a player with a
   valid token for that room can always rejoin).
