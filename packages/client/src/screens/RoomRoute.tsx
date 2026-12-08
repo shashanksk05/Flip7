@@ -24,9 +24,9 @@ export function RoomRoute({ code }: { code: string }) {
   if (client.replaced) {
     return (
       <Shell>
-        <p className="text-center text-ivory/80">This seat is now open in another tab or device.</p>
+        <p className="text-center text-fg/80">This seat is now open in another tab or device.</p>
         <button
-          className="btn-gold mt-6 w-full"
+          className="btn-primary mt-6 w-full"
           onClick={() => {
             clearReplaced();
             if (mine) void resume(mine);
@@ -52,11 +52,11 @@ export function RoomRoute({ code }: { code: string }) {
 
   return (
     <Shell>
-      <h2 className="mb-1 text-center font-display text-2xl font-bold text-gold-100">You're invited</h2>
-      <p className="mb-6 text-center text-sm text-ivory/60">
-        Room <span className="font-display tracking-[0.3em] text-gold-200">{code}</span>
+      <h2 className="mb-1 text-center font-display text-2xl font-bold text-brand-700">You're invited</h2>
+      <p className="mb-6 text-center text-sm text-fg/60">
+        Room <span className="font-display tracking-[0.3em] text-brand-700">{code}</span>
       </p>
-      {client.resumeFailed && <p className="mb-4 text-center text-sm text-amber-200/80">Your previous seat is no longer available. Join again below.</p>}
+      {client.resumeFailed && <p className="mb-4 text-center text-sm text-amber-700/80">Your previous seat is no longer available. Join again below.</p>}
       <NameForm
         initialCode={code}
         initialName={savedName()}
@@ -66,7 +66,7 @@ export function RoomRoute({ code }: { code: string }) {
           return r.ok ? null : r.error;
         }}
       />
-      <button className="mt-4 w-full text-sm text-ivory/50 hover:text-ivory" onClick={() => navigate('/')}>
+      <button className="mt-4 w-full text-sm text-fg/50 hover:text-fg" onClick={() => navigate('/')}>
         Back to home
       </button>
     </Shell>

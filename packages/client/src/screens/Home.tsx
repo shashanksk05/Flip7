@@ -22,7 +22,7 @@ export function Home() {
           <Logo />
         </motion.div>
         <motion.p
-          className="mt-6 max-w-md text-center text-ivory/70"
+          className="mt-6 max-w-md text-center text-fg/70"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
@@ -36,7 +36,7 @@ export function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.45 }}
         >
-          <button className="btn-gold relative overflow-hidden py-4 text-lg shimmer" onClick={() => setMode('create')}>
+          <button className="btn-primary relative overflow-hidden py-4 text-lg shimmer" onClick={() => setMode('create')}>
             Play: create a room
           </button>
           <button className="btn-ghost py-4 text-lg" onClick={() => setMode('join')}>
@@ -57,7 +57,7 @@ export function Home() {
           </div>
         </motion.div>
       </main>
-      <footer className="pb-6 text-center text-xs text-ivory/35">Seventh Vault · an original card game · no sign-up needed</footer>
+      <footer className="pb-6 text-center text-xs text-fg/35">Seventh Vault · an original card game · no sign-up needed</footer>
 
       <Modal open={mode === 'create'} onClose={() => setMode(null)} title="Create a private room">
         <NameForm

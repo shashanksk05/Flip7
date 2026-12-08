@@ -14,7 +14,7 @@ export function Modal({ open, onClose, children, title, wide }: { open: boolean;
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -32,9 +32,9 @@ export function Modal({ open, onClose, children, title, wide }: { open: boolean;
           >
             {(title || onClose) && (
               <div className="mb-4 flex items-start justify-between gap-4">
-                {title && <h2 className="font-display text-2xl font-bold text-gold-100">{title}</h2>}
+                {title && <h2 className="font-display text-2xl font-bold text-brand-700">{title}</h2>}
                 {onClose && (
-                  <button className="rounded-lg p-1 text-ivory/50 hover:text-ivory" onClick={onClose} aria-label="Close">
+                  <button className="rounded-lg p-1 text-fg/50 hover:text-fg" onClick={onClose} aria-label="Close">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 6l12 12M18 6L6 18" /></svg>
                   </button>
                 )}
@@ -52,7 +52,7 @@ export function MuteButton() {
   const muted = useMuted();
   return (
     <button
-      className="rounded-lg border border-gold-400/20 bg-ink-800/60 p-2 text-gold-100 hover:border-gold-300/60"
+      className="rounded-lg border border-brand-400/20 bg-surface-800/60 p-2 text-brand-700 hover:border-brand-300/60"
       onClick={() => setMuted(!muted)}
       aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
       title={muted ? 'Unmute' : 'Mute'}
@@ -91,8 +91,8 @@ export function AnimatedNumber({ value, from }: { value: number; from?: number }
 
 export function Spinner({ label }: { label?: string }) {
   return (
-    <div className="flex flex-col items-center gap-4 py-10 text-gold-100/80">
-      <div className="h-10 w-10 animate-spin rounded-full border-2 border-gold-400/20 border-t-gold-300" />
+    <div className="flex flex-col items-center gap-4 py-10 text-brand-700/80">
+      <div className="h-10 w-10 animate-spin rounded-full border-2 border-brand-400/20 border-t-brand-300" />
       {label && <p className="text-sm">{label}</p>}
     </div>
   );
@@ -100,7 +100,7 @@ export function Spinner({ label }: { label?: string }) {
 
 export function Crown({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={`inline h-4 w-4 ${className}`} fill="#e2c069" aria-label="Host">
+    <svg viewBox="0 0 24 24" className={`inline h-4 w-4 ${className}`} fill="#f6b81c" aria-label="Host">
       <path d="M3 18h18l-1.5-9-4.5 4-3-7-3 7-4.5-4L3 18z" />
     </svg>
   );

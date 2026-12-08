@@ -36,18 +36,18 @@ export function Lobby({ room }: { room: RoomView }) {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="label">Private room</p>
-              <p className="font-display text-5xl font-extrabold tracking-[0.25em] gold-text" data-testid="room-code">
+              <p className="font-display text-5xl font-extrabold tracking-[0.25em] brand-text" data-testid="room-code">
                 {room.code}
               </p>
             </div>
-            <p className="text-sm text-ivory/60">
+            <p className="text-sm text-fg/60">
               {room.players.length} / {MAX_PLAYERS} players
             </p>
           </div>
 
           <div className="mt-5 flex flex-col gap-2 sm:flex-row">
             <input className="input flex-1 text-sm" readOnly value={invite} aria-label="Invitation link" onFocus={(e) => e.target.select()} />
-            <CopyButton text={invite} label="Copy invite link" className="btn-gold" />
+            <CopyButton text={invite} label="Copy invite link" className="btn-primary" />
             {canShare && (
               <button className="btn-ghost" onClick={() => navigator.share({ title: 'Seventh Vault', text: `Join my Seventh Vault table! Code ${room.code}`, url: invite }).catch(() => {})}>
                 Share
@@ -65,21 +65,21 @@ export function Lobby({ room }: { room: RoomView }) {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  className={`flex items-center justify-between rounded-xl border px-4 py-3 ${p.id === room.you ? 'border-gold-300/50 bg-gold-400/10' : 'border-ivory/10 bg-ink-800/60'}`}
+                  className={`flex items-center justify-between rounded-xl border px-4 py-3 ${p.id === room.you ? 'border-brand-300/50 bg-brand-400/10' : 'border-fg/10 bg-surface-800/60'}`}
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${p.connected ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]' : 'bg-ivory/25'}`} title={p.connected ? 'Connected' : 'Disconnected'} />
+                    <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${p.connected ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]' : 'bg-fg/25'}`} title={p.connected ? 'Connected' : 'Disconnected'} />
                     <span className="truncate font-semibold">{p.name}</span>
                     {p.isHost && <Crown />}
-                    {p.id === room.you && <span className="text-xs text-gold-200/70">(you)</span>}
+                    {p.id === room.you && <span className="text-xs text-brand-700/70">(you)</span>}
                   </div>
-                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${p.ready ? 'bg-emerald-400/15 text-emerald-300' : 'bg-ivory/5 text-ivory/40'}`}>
+                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${p.ready ? 'bg-emerald-400/15 text-emerald-700' : 'bg-fg/5 text-fg/40'}`}>
                     {p.ready ? 'Ready' : 'Not ready'}
                   </span>
                 </motion.li>
               ))}
               {Array.from({ length: Math.max(0, Math.min(2, MAX_PLAYERS - room.players.length)) }, (_, i) => (
-                <li key={`empty${i}`} className="flex items-center rounded-xl border border-dashed border-ivory/10 px-4 py-3 text-sm text-ivory/30">
+                <li key={`empty${i}`} className="flex items-center rounded-xl border border-dashed border-fg/10 px-4 py-3 text-sm text-fg/30">
                   Empty seat
                 </li>
               ))}
@@ -96,26 +96,26 @@ export function Lobby({ room }: { room: RoomView }) {
                   key={t}
                   disabled={!isHost}
                   onClick={() => setTurnSeconds(t)}
-                  className={`rounded-lg border px-3 py-1.5 text-sm ${room.settings.turnSeconds === t ? 'border-gold-300 bg-gold-400/15 text-gold-100' : 'border-ivory/10 text-ivory/50'} ${isHost ? 'hover:border-gold-300/60' : 'cursor-default'}`}
+                  className={`rounded-lg border px-3 py-1.5 text-sm ${room.settings.turnSeconds === t ? 'border-brand-300 bg-brand-400/15 text-brand-700' : 'border-fg/10 text-fg/50'} ${isHost ? 'hover:border-brand-300/60' : 'cursor-default'}`}
                 >
                   {t}s
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-xs text-ivory/40">If time runs out you stay automatically (or draw if you have no cards yet).</p>
+            <p className="mt-2 text-xs text-fg/40">If time runs out you stay automatically (or draw if you have no cards yet).</p>
           </div>
           <div>
             <p className="label">Goal</p>
-            <p className="text-ivory/80">First to <span className="font-bold text-gold-200">200</span> points after a full round.</p>
+            <p className="text-fg/80">First to <span className="font-bold text-brand-700">200</span> points after a full round.</p>
           </div>
 
-          <button className={me.ready ? 'btn-ghost' : 'btn-ghost border-emerald-400/40 text-emerald-200'} onClick={() => setReady(!me.ready)}>
+          <button className={me.ready ? 'btn-ghost' : 'btn-ghost border-emerald-400/40 text-emerald-700'} onClick={() => setReady(!me.ready)}>
             {me.ready ? "I'm not ready" : "I'm ready"}
           </button>
 
           {isHost ? (
             <button
-              className="btn-gold py-4 text-lg"
+              className="btn-primary py-4 text-lg"
               disabled={!enough || busy}
               data-testid="start-game"
               onClick={async () => {
@@ -128,15 +128,15 @@ export function Lobby({ room }: { room: RoomView }) {
               {enough ? 'Start game' : 'Waiting for players…'}
             </button>
           ) : (
-            <p className="rounded-xl border border-ivory/10 bg-ink-800/50 p-4 text-center text-sm text-ivory/70">
-              Waiting for <span className="font-semibold text-gold-200">{room.players.find((p) => p.isHost)?.name}</span> to start the game…
+            <p className="rounded-xl border border-fg/10 bg-surface-800/50 p-4 text-center text-sm text-fg/70">
+              Waiting for <span className="font-semibold text-brand-700">{room.players.find((p) => p.isHost)?.name}</span> to start the game…
             </p>
           )}
-          {!enough && <p className="text-center text-sm text-ivory/50">Share the link: at least 2 players are needed.</p>}
-          {err && <p className="text-center text-sm text-red-300">{err}</p>}
+          {!enough && <p className="text-center text-sm text-fg/50">Share the link: at least 2 players are needed.</p>}
+          {err && <p className="text-center text-sm text-red-700">{err}</p>}
 
           <button
-            className="mt-auto text-sm text-ivory/45 hover:text-red-300"
+            className="mt-auto text-sm text-fg/45 hover:text-red-700"
             onClick={async () => {
               await leaveRoom();
               navigate('/');

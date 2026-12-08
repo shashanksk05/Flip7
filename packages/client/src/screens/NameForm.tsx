@@ -72,11 +72,11 @@ export function NameForm({
           autoFocus={!askCode || !!initialCode}
         />
       </div>
-      {err && <p className="rounded-lg border border-red-400/30 bg-red-950/40 px-3 py-2 text-sm text-red-200" role="alert">{err}</p>}
-      <button className="btn-gold py-4 text-lg" disabled={!valid || busy}>
+      {err && <p className="rounded-lg border border-red-400/30 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{err}</p>}
+      <button className="btn-primary py-4 text-lg" disabled={!valid || busy}>
         {busy ? 'Connecting…' : submitLabel}
       </button>
-      <p className="text-center text-xs text-ivory/40">No account needed. Your seat is saved in this browser so you can rejoin after a refresh.</p>
+      <p className="text-center text-xs text-fg/40">No account needed. Your seat is saved in this browser so you can rejoin after a refresh.</p>
     </form>
   );
 }

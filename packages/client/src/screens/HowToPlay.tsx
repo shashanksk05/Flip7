@@ -59,11 +59,11 @@ export function HowToPlay({ page, rulesOnly }: { page?: boolean; rulesOnly?: boo
           Back
         </button>
       </header>
-      <h1 className="mb-6 font-display text-4xl font-bold gold-text">How to play</h1>
+      <h1 className="mb-6 font-display text-4xl font-bold brand-text">How to play</h1>
       <div className="panel p-5 sm:p-8">
         <Tutorial />
       </div>
-      <h2 className="mb-4 mt-10 font-display text-3xl font-bold gold-text">Full rules</h2>
+      <h2 className="mb-4 mt-10 font-display text-3xl font-bold brand-text">Full rules</h2>
       <div className="panel p-5 sm:p-8">
         <Rules />
       </div>
@@ -81,7 +81,7 @@ function Tutorial() {
           <button
             key={s.title}
             onClick={() => setStep(i)}
-            className={`h-1.5 flex-1 rounded-full transition ${i <= step ? 'bg-gold-300' : 'bg-ivory/10'}`}
+            className={`h-1.5 flex-1 rounded-full transition ${i <= step ? 'bg-brand-500' : 'bg-fg/10'}`}
             aria-label={`Step ${i + 1}: ${s.title}`}
           />
         ))}
@@ -92,17 +92,17 @@ function Tutorial() {
             <Practice />
           ) : (
             <div className="min-h-[260px]">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-200/60">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700/60">
                 Step {step + 1} of {STEPS.length + 1}
               </p>
-              <h3 className="mt-1 font-display text-2xl font-bold text-gold-100">{STEPS[step].title}</h3>
-              <p className="mt-2 max-w-xl text-ivory/75">{STEPS[step].body}</p>
+              <h3 className="mt-1 font-display text-2xl font-bold text-brand-700">{STEPS[step].title}</h3>
+              <p className="mt-2 max-w-xl text-fg/75">{STEPS[step].body}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {STEPS[step].cards.map((c, i) => (
                   <Card key={c.id} card={c} size="md" flipIn highlight={step === 1 && i === 2 ? 'bust' : null} />
                 ))}
                 {step === STEPS.length - 1 && (
-                  <div className="font-display text-6xl font-extrabold gold-text">200</div>
+                  <div className="font-display text-6xl font-extrabold brand-text">200</div>
                 )}
               </div>
             </div>
@@ -114,7 +114,7 @@ function Tutorial() {
           Back
         </button>
         {!practice && (
-          <button className="btn-gold px-5 py-2" onClick={() => setStep(step + 1)}>
+          <button className="btn-primary px-5 py-2" onClick={() => setStep(step + 1)}>
             {step === STEPS.length - 1 ? 'Try a practice hand' : 'Next'}
           </button>
         )}
@@ -171,7 +171,7 @@ function Practice() {
 
   return (
     <div className="min-h-[260px]">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-200/60">Practice hand (just you, nothing is scored)</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700/60">Practice hand (just you, nothing is scored)</p>
       <div className="mt-3 flex min-h-[90px] flex-wrap gap-2">
         {hand.map((c) => (
           <Card key={c.id} card={c} size="md" flipIn />
@@ -179,11 +179,11 @@ function Practice() {
         {shield && <Card key={shield.id} card={shield} size="md" flipIn highlight="shield" />}
         {bust && <Card key={bust.id} card={bust} size="md" flipIn highlight="bust" />}
       </div>
-      <p className="mt-4 min-h-[48px] text-ivory/80" aria-live="polite">
+      <p className="mt-4 min-h-[48px] text-fg/80" aria-live="polite">
         {note}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <button className="btn-gold px-6" disabled={state !== 'playing' || pos >= PRACTICE.length} onClick={hit}>
+        <button className="btn-primary px-6" disabled={state !== 'playing' || pos >= PRACTICE.length} onClick={hit}>
           Hit
         </button>
         <button
@@ -202,8 +202,8 @@ function Practice() {
           </button>
         )}
         <span className="ml-auto text-right">
-          <span className="block text-xs uppercase tracking-widest text-ivory/40">Round score</span>
-          <span className="font-display text-3xl font-bold text-gold-200">{score.total}</span>
+          <span className="block text-xs uppercase tracking-widest text-fg/40">Round score</span>
+          <span className="font-display text-3xl font-bold text-brand-700">{score.total}</span>
         </span>
       </div>
     </div>
@@ -212,7 +212,7 @@ function Practice() {
 
 export function Rules() {
   return (
-    <div className="space-y-5 text-ivory/80 [&_h4]:mb-1 [&_h4]:font-display [&_h4]:text-lg [&_h4]:font-bold [&_h4]:text-gold-100">
+    <div className="space-y-5 text-fg/80 [&_h4]:mb-1 [&_h4]:font-display [&_h4]:text-lg [&_h4]:font-bold [&_h4]:text-brand-700">
       <section>
         <h4>Goal</h4>
         <p>Be the player with the most points once anyone reaches 200 at the end of a round. If the top score is tied, keep playing rounds until there is a single leader.</p>
@@ -232,16 +232,16 @@ export function Rules() {
       <section>
         <h4>Action cards</h4>
         <ul className="list-disc space-y-1 pl-5">
-          <li><b className="text-sky-200">{ACTION_META.freeze.title}:</b> {ACTION_META.freeze.long}</li>
-          <li><b className="text-orange-200">{ACTION_META.flipThree.title}:</b> {ACTION_META.flipThree.long}</li>
-          <li><b className="text-emerald-200">{ACTION_META.secondChance.title}:</b> {ACTION_META.secondChance.long} Unused ones are discarded at the end of the round.</li>
+          <li><b className="text-sky-700">{ACTION_META.freeze.title}:</b> {ACTION_META.freeze.long}</li>
+          <li><b className="text-orange-700">{ACTION_META.flipThree.title}:</b> {ACTION_META.flipThree.long}</li>
+          <li><b className="text-emerald-700">{ACTION_META.secondChance.title}:</b> {ACTION_META.secondChance.long} Unused ones are discarded at the end of the round.</li>
         </ul>
-        <p className="mt-2 text-sm text-ivory/55">If an action card has only one possible target (for example you are the last player in the round), it is applied automatically.</p>
+        <p className="mt-2 text-sm text-fg/55">If an action card has only one possible target (for example you are the last player in the round), it is applied automatically.</p>
       </section>
       <section>
         <h4>Scoring</h4>
         <p>{MOD_META.long}</p>
-        <p className="mt-2 rounded-lg border border-gold-400/20 bg-ink-800/60 p-3 font-mono text-sm text-gold-100">
+        <p className="mt-2 rounded-lg border border-brand-400/20 bg-surface-800/60 p-3 font-mono text-sm text-brand-700">
           Round score = (sum of numbers × 2 if you have x2) + bonus cards + 15 if you cracked the vault
         </p>
         <p className="mt-2 text-sm">Example: 3, 5, 8, x2, +6 → (16 × 2) + 6 = 38.</p>

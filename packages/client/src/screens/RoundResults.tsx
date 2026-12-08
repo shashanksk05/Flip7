@@ -16,7 +16,7 @@ export function RoundResults({ room, g, now }: { room: RoomView; g: PublicGameVi
   const rows = r.entries.slice().sort((a, b) => b.breakdown.total - a.breakdown.total);
   const someoneOver = g.players.some((p) => p.total >= g.targetScore);
   return (
-    <motion.div className="fixed inset-0 z-40 flex items-end justify-center bg-black/75 backdrop-blur-sm sm:items-center sm:p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+    <motion.div className="fixed inset-0 z-40 flex items-end justify-center bg-slate-900/40 backdrop-blur-sm sm:items-center sm:p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <motion.div
         className="panel max-h-[94vh] w-full overflow-y-auto rounded-b-none p-5 sm:max-w-3xl sm:rounded-2xl sm:p-7"
         initial={{ y: 40, scale: 0.97 }}
@@ -25,10 +25,10 @@ export function RoundResults({ room, g, now }: { room: RoomView; g: PublicGameVi
         data-testid="round-results"
       >
         <p className="label">Round {r.round} results</p>
-        <h2 className="font-display text-3xl font-bold gold-text">
+        <h2 className="font-display text-3xl font-bold brand-text">
           {r.vaultPlayerId ? `${g.players.find((p) => p.id === r.vaultPlayerId)?.name} cracked the vault!` : 'Round complete'}
         </h2>
-        {someoneOver && <p className="mt-1 text-sm text-amber-200/80">Someone has {g.targetScore}+ but the top score is tied, so play continues!</p>}
+        {someoneOver && <p className="mt-1 text-sm text-amber-700/80">Someone has {g.targetScore}+ but the top score is tied, so play continues!</p>}
 
         <div className="mt-5 grid gap-3">
           {rows.map((e, i) => {
@@ -39,7 +39,7 @@ export function RoundResults({ room, g, now }: { room: RoomView; g: PublicGameVi
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.08 * i }}
-                className={`rounded-xl border p-3 ${e.playerId === room.you ? 'border-gold-300/40 bg-gold-400/5' : 'border-ivory/10 bg-ink-800/50'}`}
+                className={`rounded-xl border p-3 ${e.playerId === room.you ? 'border-brand-300/40 bg-brand-400/5' : 'border-fg/10 bg-surface-800/50'}`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -47,23 +47,23 @@ export function RoundResults({ room, g, now }: { room: RoomView; g: PublicGameVi
                     <span
                       className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                         b.busted
-                          ? 'bg-red-500/15 text-red-300'
+                          ? 'bg-red-500/15 text-red-700'
                           : r.vaultPlayerId === e.playerId
-                            ? 'bg-gold-400/20 text-gold-100'
+                            ? 'bg-brand-400/20 text-brand-700'
                             : e.status === 'frozen'
-                              ? 'bg-sky-400/15 text-sky-200'
-                              : 'bg-emerald-400/15 text-emerald-200'
+                              ? 'bg-sky-400/15 text-sky-700'
+                              : 'bg-emerald-400/15 text-emerald-700'
                       }`}
                     >
                       {b.busted ? 'Busted' : r.vaultPlayerId === e.playerId ? 'Vault' : e.status === 'frozen' ? 'Frozen' : e.status === 'stayed' ? 'Stayed' : 'In play'}
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="font-display text-2xl font-bold text-gold-100">
+                    <span className="font-display text-2xl font-bold text-brand-700">
                       +<AnimatedNumber value={b.total} from={0} />
                     </span>
-                    <span className="ml-3 text-sm text-ivory/50">
-                      {e.previousTotal} → <b className="text-ivory"><AnimatedNumber value={e.newTotal} from={e.previousTotal} /></b>
+                    <span className="ml-3 text-sm text-fg/50">
+                      {e.previousTotal} → <b className="text-fg"><AnimatedNumber value={e.newTotal} from={e.previousTotal} /></b>
                     </span>
                   </div>
                 </div>
@@ -76,7 +76,7 @@ export function RoundResults({ room, g, now }: { room: RoomView; g: PublicGameVi
                     <Card key={`m${k}`} card={mod(m, k)} size="xs" dim={b.busted} />
                   ))}
                 </div>
-                <p className="mt-2 font-mono text-xs text-ivory/60" data-testid="breakdown">
+                <p className="mt-2 font-mono text-xs text-fg/60" data-testid="breakdown">
                   {b.busted
                     ? `Bust on a second ${e.bustValue ?? ''}: 0 points`
                     : `Numbers ${b.numberSum}${b.multiplier === 2 ? ' × 2' : ''}${b.modifierBonus ? ` + bonus ${b.modifierBonus}` : ''}${b.vaultBonus ? ` + vault ${b.vaultBonus}` : ''} = ${b.total}`}
@@ -87,12 +87,12 @@ export function RoundResults({ room, g, now }: { room: RoomView; g: PublicGameVi
         </div>
 
         <div className="mt-6 flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
-          <p className="text-sm text-ivory/50">
+          <p className="text-sm text-fg/50">
             {room.continueVotes.length}/{room.players.filter((p) => !p.left && p.connected).length} ready
             {secs !== null && ` · next round in ${secs}s`}
           </p>
           <button
-            className="btn-gold w-full px-8 sm:w-auto"
+            className="btn-primary w-full px-8 sm:w-auto"
             disabled={voted}
             data-testid="continue"
             onClick={async () => {

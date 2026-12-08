@@ -21,11 +21,11 @@
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
-    "@fontsource-variable/playfair-display": "^5.3.1",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@vault/engine": "*",
     "framer-motion": "^11.18.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "socket.io-client": "^4.8.4",
-    "@vault/engine": "*"
+    "socket.io-client": "^4.8.4"
   }
 }

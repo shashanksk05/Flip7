@@ -7,11 +7,11 @@ import type { Card as CardT } from '@vault/engine';
 export type Effect = { kind: 'bust' | 'freeze' | 'shield' | 'vault' | 'flipThree'; at: number };
 
 const STATUS: Record<PublicPlayer['status'], { label: string; cls: string }> = {
-  active: { label: 'In play', cls: 'bg-gold-400/15 text-gold-100' },
-  stayed: { label: 'Stayed', cls: 'bg-emerald-400/15 text-emerald-200' },
-  frozen: { label: 'Frozen', cls: 'bg-sky-400/15 text-sky-200' },
-  busted: { label: 'Busted', cls: 'bg-red-500/15 text-red-300' },
-  out: { label: 'Left', cls: 'bg-ivory/5 text-ivory/40' },
+  active: { label: 'In play', cls: 'bg-brand-400/15 text-brand-700' },
+  stayed: { label: 'Stayed', cls: 'bg-emerald-400/15 text-emerald-700' },
+  frozen: { label: 'Frozen', cls: 'bg-sky-400/15 text-sky-700' },
+  busted: { label: 'Busted', cls: 'bg-red-500/15 text-red-700' },
+  out: { label: 'Left', cls: 'bg-fg/5 text-fg/40' },
 };
 
 export function sortedNumbers(p: PublicPlayer) {
@@ -55,23 +55,23 @@ export function PlayerPanel({
       animate={shake ? { x: [0, -8, 8, -6, 6, -2, 0] } : { x: 0 }}
       transition={{ duration: 0.5 }}
       className={`relative overflow-hidden rounded-2xl border transition-colors ${compact ? 'p-2' : 'p-3'} ${
-        isTurn ? 'border-gold-300/80 bg-ink-800/90 shadow-glow' : 'border-ivory/10 bg-ink-900/70'
-      } ${p.status === 'busted' ? 'bg-red-950/20' : ''} ${p.left ? 'opacity-50' : ''}`}
+        isTurn ? 'border-brand-300/80 bg-surface-800/90 shadow-glow' : 'border-fg/10 bg-surface-900/70'
+      } ${p.status === 'busted' ? 'bg-red-50' : ''} ${p.left ? 'opacity-50' : ''}`}
     >
-      {frozen && <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(143,214,255,0.10),transparent_40%,rgba(143,214,255,0.08))]" />}
+      {frozen && <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(76,201,255,0.18),transparent_45%,rgba(76,201,255,0.12))]" />}
       {isTurn && timerPct != null && (
-        <div className="absolute inset-x-0 top-0 h-1 bg-ivory/5">
-          <div className={`h-full transition-[width] duration-300 ${timerPct < 0.25 ? 'bg-red-400' : 'bg-gold-300'}`} style={{ width: `${Math.max(0, timerPct * 100)}%` }} />
+        <div className="absolute inset-x-0 top-0 h-1 bg-fg/5">
+          <div className={`h-full transition-[width] duration-300 ${timerPct < 0.25 ? 'bg-red-400' : 'bg-brand-500'}`} style={{ width: `${Math.max(0, timerPct * 100)}%` }} />
         </div>
       )}
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          <span className={`h-2 w-2 shrink-0 rounded-full ${connected ? 'bg-emerald-400' : 'bg-ivory/25'}`} title={connected ? 'Online' : 'Offline'} />
+          <span className={`h-2 w-2 shrink-0 rounded-full ${connected ? 'bg-emerald-400' : 'bg-fg/25'}`} title={connected ? 'Online' : 'Offline'} />
           <span className={`truncate font-semibold ${big ? 'text-lg' : ''}`}>{p.name}</span>
-          {isYou && <span className="text-xs text-gold-200/70">(you)</span>}
+          {isYou && <span className="text-xs text-brand-700/70">(you)</span>}
           {isHost && <Crown />}
           {isDealer && (
-            <span className="rounded border border-gold-400/40 px-1 text-[10px] font-bold text-gold-200" title="Dealer">
+            <span className="rounded border border-brand-400/40 px-1 text-[10px] font-bold text-brand-700" title="Dealer">
               D
             </span>
           )}
@@ -90,18 +90,18 @@ export function PlayerPanel({
         {p.actionsReceived.map((c) => (
           <Card key={c.id} card={c} size={cardSize === 'lg' ? 'sm' : 'xs'} flipIn dim onClick={onCard ? () => onCard(c) : undefined} />
         ))}
-        {p.numbers.length + p.modifiers.length === 0 && !p.secondChance && !p.bustCard && <span className="text-xs text-ivory/30">No cards yet</span>}
+        {p.numbers.length + p.modifiers.length === 0 && !p.secondChance && !p.bustCard && <span className="text-xs text-fg/30">No cards yet</span>}
       </div>
       <div className={`mt-2 flex items-center justify-between ${compact ? 'text-xs' : 'text-sm'}`}>
-        <span className="text-ivory/50">
+        <span className="text-fg/50">
           {p.numbers.length}/7{compact ? '' : ' numbers'}
         </span>
         <span>
-          <span className="text-ivory/50">{compact ? '' : 'Round '}</span>
-          <span className={`font-bold ${p.status === 'busted' ? 'text-red-300 line-through' : 'text-gold-100'}`}>{p.status === 'busted' ? 0 : p.roundScore}</span>
-          <span className="mx-1.5 text-ivory/20">|</span>
-          <span className="text-ivory/50">{compact ? 'Σ ' : 'Total '}</span>
-          <span className="font-bold text-ivory">{p.total}</span>
+          <span className="text-fg/50">{compact ? '' : 'Round '}</span>
+          <span className={`font-bold ${p.status === 'busted' ? 'text-red-700 line-through' : 'text-brand-700'}`}>{p.status === 'busted' ? 0 : p.roundScore}</span>
+          <span className="mx-1.5 text-fg/20">|</span>
+          <span className="text-fg/50">{compact ? 'Σ ' : 'Total '}</span>
+          <span className="font-bold text-fg">{p.total}</span>
         </span>
       </div>
     </motion.div>

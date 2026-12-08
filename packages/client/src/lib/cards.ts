@@ -1,37 +1,37 @@
 import type { Card } from '@vault/engine';
 
 export const NUMBER_ACCENTS = [
-  '#c9c1ae', // 0 pearl
-  '#e3c463', // 1 citrine
-  '#eb9a4e', // 2 amber
-  '#e8694f', // 3 coral
-  '#dc4b6d', // 4 ruby
-  '#c04a9e', // 5 orchid
-  '#8e60dd', // 6 amethyst
-  '#5d72e6', // 7 sapphire
-  '#3e9fe3', // 8 azure
-  '#2db8b2', // 9 teal
-  '#3fc183', // 10 emerald
-  '#93c853', // 11 peridot
-  '#dfe3f0', // 12 platinum
+  '#6b7489', // 0 slate
+  '#d79a00', // 1 mustard
+  '#ee7f1c', // 2 tangerine
+  '#ec5434', // 3 coral
+  '#e1325f', // 4 raspberry
+  '#c632a3', // 5 magenta
+  '#8a43de', // 6 violet
+  '#5444e6', // 7 indigo
+  '#2477dc', // 8 blue
+  '#0d9c99', // 9 teal
+  '#18a05d', // 10 green
+  '#5fa012', // 11 lime
+  '#26214d', // 12 midnight
 ];
 
 export const ACTION_META = {
   freeze: {
     title: 'Freeze',
-    accent: '#8fd6ff',
+    accent: '#2563eb',
     short: 'Target banks their points and leaves the round.',
     long: 'Choose any player still in the round (you can pick yourself). They immediately bank their current points and stop drawing for this round.',
   },
   flipThree: {
     title: 'Flip Three',
-    accent: '#ff7d5c',
+    accent: '#f43f5e',
     short: 'Target must draw the next three cards.',
     long: 'Choose any player still in the round (you can pick yourself). They draw three cards one at a time. A duplicate number busts them and stops the draw. Freeze or Flip Three cards revealed are played after the three cards, if they have not busted.',
   },
   secondChance: {
     title: 'Second Chance',
-    accent: '#4fd8a4',
+    accent: '#059669',
     short: 'Cancels one duplicate number.',
     long: 'Keep it in front of you. If you draw a number you already have, the duplicate and this card are discarded and you stay in. You can hold only one: a second one must be given to another player still in the round who has none.',
   },

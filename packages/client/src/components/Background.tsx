@@ -16,11 +16,11 @@ export function Background() {
   const reduce = useReducedMotion();
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,165,60,0.10),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(127,116,245,0.12),transparent_60%)]" />
       {floaters.map((f) => (
         <motion.div
           key={f.card.id}
-          className="absolute opacity-[0.22] blur-[0.3px]"
+          className="absolute opacity-[0.55]"
           style={{ left: f.x, top: f.y, rotate: f.r }}
           animate={reduce ? undefined : { y: [0, -18, 0], rotate: [f.r, f.r + 4, f.r] }}
           transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: f.d }}
