@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-surface-950 font-sans text-fg antialiased;
+  font-variant-numeric: lining-nums;
+  background-image:
+    radial-gradient(900px 500px at 0% 0%, rgba(127, 116, 245, 0.18), transparent 60%),
+    radial-gradient(800px 500px at 100% 10%, rgba(255, 138, 107, 0.14), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(255, 207, 77, 0.14), transparent 60%);
+  background-attachment: fixed;
+}
+
+svg text {
+  font-variant-numeric: lining-nums;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-bold tracking-wide transition
+      active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100
+      focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-300/60;
+  }
+  .btn-primary {
+    @apply btn text-white shadow-[0_10px_24px_-10px_rgba(79,63,214,0.8)];
+    background: linear-gradient(180deg, #7a6cf7 0%, #5444e6 100%);
+  }
+  .btn-primary:not(:disabled):hover {
+    filter: brightness(1.07);
+  }
+  .btn-ghost {
+    @apply btn border-2 border-brand-200 bg-white text-brand-700 hover:border-brand-400 hover:bg-brand-50;
+  }
+  .btn-danger {
+    @apply btn border-2 border-red-200 bg-white text-red-600 hover:bg-red-50;
+  }
+  .panel {
+    @apply rounded-3xl border border-white bg-white shadow-soft;
+  }
+  .input {
+    @apply w-full rounded-2xl border-2 border-surface-700 bg-white px-4 py-3 text-lg text-fg placeholder:text-fg/30
+      focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-200/60;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-bold uppercase tracking-[0.16em] text-brand-600/80;
+  }
+  .brand-text {
+    background: linear-gradient(100deg, #5444e6 0%, #8a5cf6 45%, #ff6a4d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .felt {
+    background:
+      radial-gradient(circle at 1px 1px, rgba(97, 82, 236, 0.12) 1px, transparent 0) 0 0 / 18px 18px,
+      linear-gradient(135deg, #eeeaff 0%, #fff3ec 100%);
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer::after { animation: none; }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(97, 82, 236, 0.25); border-radius: 8px; }
